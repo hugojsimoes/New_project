@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tela de Cadastro</title>
+    <style>
+      :root {
+        font-family: Arial, Helvetica, sans-serif;
+        color-scheme: light;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, #dce9ff, #f5f8ff);
+      }
+
+      .card {
+        width: min(420px, 92vw);
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 12px 28px rgba(0, 32, 84, 0.14);
+        padding: 1.8rem;
+      }
+
+      h1 {
+        margin: 0 0 1.2rem;
+        font-size: 1.4rem;
+        color: #10243f;
+      }
+
+      form {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      label {
+        font-size: 0.95rem;
+        color: #1d2f4d;
+      }
+
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 0.35rem;
+        border: 1px solid #b8c7df;
+        border-radius: 8px;
+        font-size: 1rem;
+        padding: 0.7rem;
+      }
+
+      input:focus {
+        outline: 2px solid #4d84ff;
+        border-color: transparent;
+      }
+
+      .help {
+        margin: 0;
+        font-size: 0.8rem;
+        color: #4a6085;
+      }
+
+      .error {
+        margin: 0.25rem 0 0;
+        font-size: 0.8rem;
+        color: #c52626;
+        min-height: 1rem;
+      }
+
+      .button {
+        margin-top: 0.35rem;
+        border: 0;
+        border-radius: 8px;
+        cursor: pointer;
+        padding: 0.75rem;
+        background: #1f5dd9;
+        color: #fff;
+        font-size: 1rem;
+        font-weight: bold;
+      }
+
+      .button:hover {
+        background: #174bb0;
+      }
+
+      .success {
+        margin-top: 1rem;
+        font-size: 0.95rem;
+        color: #1f7d35;
+        min-height: 1.2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Cadastro</h1>
+      <form id="register-form" novalidate>
+        <label for="email">
+          E-mail
+          <input id="email" name="email" type="email" placeholder="voce@email.com" required />
+        </label>
+        <p id="email-error" class="error" aria-live="polite"></p>
+
+        <label for="password">
+          Senha
+          <input id="password" name="password" type="password" placeholder="Crie uma senha" required />
+        </label>
+        <p class="help">A senha deve ter no mínimo 8 caracteres, com letras e números.</p>
+        <p id="password-error" class="error" aria-live="polite"></p>
+
+        <button class="button" type="submit">Criar conta</button>
+      </form>
+      <p id="success-message" class="success" aria-live="polite"></p>
+    </main>
+
+    <script>
+      const form = document.getElementById('register-form');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const emailError = document.getElementById('email-error');
+      const passwordError = document.getElementById('password-error');
+      const successMessage = document.getElementById('success-message');
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+
+      function validateEmail() {
+        const email = emailInput.value.trim();
+
+        if (!email) {
+          emailError.textContent = 'Informe o e-mail.';
+          return false;
+        }
+
+        if (!emailRegex.test(email)) {
+          emailError.textContent = 'Digite um e-mail válido.';
+          return false;
+        }
+
+        emailError.textContent = '';
+        return true;
+      }
+
+      function validatePassword() {
+        const password = passwordInput.value;
+
+        if (!password) {
+          passwordError.textContent = 'Informe a senha.';
+          return false;
+        }
+
+        if (!passwordRegex.test(password)) {
+          passwordError.textContent = 'A senha precisa ter ao menos 8 caracteres, letras e números.';
+          return false;
+        }
+
+        passwordError.textContent = '';
+        return true;
+      }
+
+      emailInput.addEventListener('blur', validateEmail);
+      passwordInput.addEventListener('blur', validatePassword);
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const emailIsValid = validateEmail();
+        const passwordIsValid = validatePassword();
+
+        if (emailIsValid && passwordIsValid) {
+          successMessage.textContent = 'Cadastro realizado com sucesso!';
+          form.reset();
+          return;
+        }
+
+        successMessage.textContent = '';
+      });
+    </script>
+  </body>
+</html>
